@@ -1,0 +1,515 @@
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Евгения Удовиченко — Финансовый менеджер</title>
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: rgba(255,255,255,.08);
+      --card-border: rgba(255,255,255,.14);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #a78bfa;
+      --accent-3: #22c55e;
+      --white: #fff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Inter, Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,.25), transparent 35%),
+        radial-gradient(circle at top right, rgba(167,139,250,.25), transparent 35%),
+        linear-gradient(135deg, #020617, #0f172a 55%, #111827);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    .page {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 56px 24px;
+    }
+
+    .hero {
+      padding: 56px;
+      border: 1px solid var(--card-border);
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(255,255,255,.12), rgba(255,255,255,.04));
+      backdrop-filter: blur(18px);
+      box-shadow: 0 24px 80px rgba(0,0,0,.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      right: -80px;
+      top: -80px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      opacity: .18;
+      border-radius: 50%;
+      filter: blur(10px);
+    }
+
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(42px, 7vw, 78px);
+      line-height: 1;
+      margin-bottom: 20px;
+      background: linear-gradient(90deg, #fff, #38bdf8, #a78bfa);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      max-width: 760px;
+      font-size: 22px;
+      color: #cbd5e1;
+      margin-bottom: 28px;
+    }
+
+    .income {
+      display: inline-flex;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(34,197,94,.12);
+      border: 1px solid rgba(34,197,94,.35);
+      color: #bbf7d0;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .contact-pill {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.07);
+      border: 1px solid var(--card-border);
+    }
+
+    section {
+      margin-top: 48px;
+    }
+
+    .section-title {
+      font-size: 30px;
+      margin-bottom: 22px;
+      position: relative;
+      padding-left: 18px;
+    }
+
+    .section-title::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8px;
+      width: 5px;
+      height: 28px;
+      border-radius: 20px;
+      background: linear-gradient(var(--accent), var(--accent-2));
+    }
+
+    .lead-card,
+    .case-card,
+    .job-card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 26px;
+      padding: 28px;
+      backdrop-filter: blur(14px);
+      box-shadow: 0 18px 50px rgba(0,0,0,.22);
+    }
+
+    .lead-card {
+      font-size: 18px;
+      color: #dbeafe;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-card {
+      padding: 24px;
+      min-height: 170px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255,255,255,.11), rgba(255,255,255,.04));
+      border: 1px solid var(--card-border);
+      transition: transform .3s ease, border-color .3s ease, box-shadow .3s ease;
+    }
+
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(56,189,248,.7);
+      box-shadow: 0 24px 60px rgba(56,189,248,.16);
+    }
+
+    .skill-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      margin-bottom: 16px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #020617;
+      font-weight: 900;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 10px;
+      color: var(--white);
+      font-size: 19px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 22px;
+    }
+
+    .job-card {
+      position: relative;
+    }
+
+    .job-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 28px;
+      bottom: 28px;
+      width: 4px;
+      border-radius: 99px;
+      background: linear-gradient(var(--accent), var(--accent-2));
+    }
+
+    .job-meta {
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .job-card h3 {
+      font-size: 24px;
+      margin-bottom: 12px;
+    }
+
+    .job-card ul {
+      padding-left: 20px;
+      color: #cbd5e1;
+    }
+
+    .cases {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .case-card {
+      border-left: 4px solid var(--accent);
+    }
+
+    .case-card strong {
+      color: #fff;
+      font-size: 18px;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tag {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(56,189,248,.1);
+      border: 1px solid rgba(56,189,248,.28);
+      color: #bae6fd;
+      font-size: 14px;
+      transition: .25s ease;
+    }
+
+    .tag:hover {
+      background: rgba(167,139,250,.16);
+      border-color: rgba(167,139,250,.55);
+      transform: translateY(-2px);
+    }
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .footer {
+      margin-top: 54px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+      border-top: 1px solid var(--card-border);
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        padding: 36px 24px;
+      }
+
+      .skills-grid,
+      .cases,
+      .education-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-subtitle {
+        font-size: 18px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .page {
+        padding: 32px 16px;
+      }
+
+      h1 {
+        font-size: 42px;
+      }
+
+      .section-title {
+        font-size: 24px;
+      }
+
+      .lead-card,
+      .case-card,
+      .job-card,
+      .skill-card {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="page">
+
+    <header class="hero">
+      <div class="eyebrow">Финансы · Управленческий учет · CFO</div>
+      <h1>Евгения Удовиченко</h1>
+      <p class="hero-subtitle">
+        Финансовый менеджер / аналитик, руководитель финансового подразделения,
+        заместитель финансового директора.
+      </p>
+      <div class="income">Желаемый доход: 400 000 ₽ на руки в месяц</div>
+      <div class="contacts">
+        <span class="contact-pill">Москва, Новокосино</span>
+        <span class="contact-pill">45 лет</span>
+        <span class="contact-pill">+7 (926) 144-16-28</span>
+        <span class="contact-pill">adgeenii@gmail.com</span>
+      </div>
+    </header>
+
+    <section>
+      <h2 class="section-title">Ключевая экспертиза</h2>
+      <div class="lead-card">
+        22 года опыта в управлении финансами в ИТ, страховых и холдинговых секторах.
+        Экспертиза: постановка управленческого учета, бюджетирование полного цикла,
+        автоматизация отчетности, БДР, БДДС, баланс, финансовое моделирование,
+        проектный учет, казначейство и внедрение KPI.
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Профессиональные навыки</h2>
+      <div class="skills-grid">
+        <article class="skill-card">
+          <div class="skill-icon">01</div>
+          <h3>Бюджетирование</h3>
+          <p>Полный цикл: разработка, консолидация, корректировка и контроль исполнения бюджета.</p>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-icon">02</div>
+          <h3>Управленческая отчетность</h3>
+          <p>Формирование БДР, БДДС, баланса, платежного календаря и план-факт анализа.</p>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-icon">03</div>
+          <h3>Проектный учет</h3>
+          <p>Аллокация доходов и расходов, расчет рентабельности проектов и финансовые модели.</p>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-icon">04</div>
+          <h3>Казначейство</h3>
+          <p>Контроль реестров платежей, управление ДДС, взаимодействие с банками.</p>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-icon">05</div>
+          <h3>Автоматизация</h3>
+          <p>Внедрение оперативных форм отчетности, автоматизация учета и визуализация данных.</p>
+        </article>
+
+        <article class="skill-card">
+          <div class="skill-icon">06</div>
+          <h3>Финансовый контроль</h3>
+          <p>Контроль начислений, методологии, регламентов и достоверности учетных данных.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Профессиональная деятельность</h2>
+      <div class="timeline">
+
+        <article class="job-card">
+          <div class="job-meta">Апрель 2025 — настоящее время</div>
+          <h3>ООО «Цифровые сервисы» · IT-компания</h3>
+          <ul>
+            <li>Организация полного цикла бюджетирования.</li>
+            <li>Подготовка БДР, БДДС, баланса и платежного календаря.</li>
+            <li>Разработка бюджетных форм для проектного учета.</li>
+            <li>Методики аллокации расходов по проектам.</li>
+            <li>Подготовка годового отчета и внутренних регламентов.</li>
+          </ul>
+        </article>
+
+        <article class="job-card">
+          <div class="job-meta">2024 — 2025</div>
+          <h3>АСТ · Финансовый аналитик</h3>
+          <ul>
+            <li>Бюджетирование, прогнозирование и анализ финансовых показателей.</li>
+            <li>Самостоятельное закрытие управленческого учета по 5 юридическим лицам.</li>
+            <li>Корректировка системных ошибок, влияющих на финансовый результат.</li>
+          </ul>
+        </article>
+
+        <article class="job-card">
+          <div class="job-meta">2020 — 2024</div>
+          <h3>ООО «УК “Тикет Хаус”» · Экономист</h3>
+          <ul>
+            <li>Контроль бюджетного исполнения и план-факт анализ.</li>
+            <li>Автоматизация учетных процессов в Бит.Финанс.</li>
+            <li>Ежемесячное закрытие управленческого учета для 15+ ЦФО и 30 юрлиц.</li>
+          </ul>
+        </article>
+
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Кейсы и достижения</h2>
+      <div class="cases">
+        <div class="case-card">
+          <strong>Финансовая модель проектного учета</strong>
+          Создана модель, позволяющая ежемесячно рассчитывать рентабельность проектов.
+        </div>
+
+        <div class="case-card">
+          <strong>Сокращение сроков бюджетирования</strong>
+          Расчет бюджета сокращен до 3 дней.
+        </div>
+
+        <div class="case-card">
+          <strong>Аллокация доходов и расходов</strong>
+          Создан Excel-модуль для распределения доходов и расходов по проектам.
+        </div>
+
+        <div class="case-card">
+          <strong>Автоматизация управленческой отчетности</strong>
+          Внедрена управленческая отчетность на базе 1С и Бит.Финанс.
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Инструменты и технологии</h2>
+      <div class="tags">
+        <span class="tag">MS Excel</span>
+        <span class="tag">Сводные таблицы</span>
+        <span class="tag">Сложные формулы</span>
+        <span class="tag">PowerPoint</span>
+        <span class="tag">1С 8.3</span>
+        <span class="tag">УПП</span>
+        <span class="tag">Бит.Финанс</span>
+        <span class="tag">Финансист</span>
+        <span class="tag">Битрикс24</span>
+        <span class="tag">Нейросети</span>
+        <span class="tag">БДР</span>
+        <span class="tag">БДДС</span>
+        <span class="tag">Баланс</span>
+        <span class="tag">План-факт анализ</span>
+        <span class="tag">Финансовое моделирование</span>
+        <span class="tag">Автоматизация казначейства</span>
+      </div>
+    </section>
+
+    <section>
+      <h2 class="section-title">Образование</h2>
+      <div class="education-grid">
+        <div class="case-card">
+          <strong>Всероссийская государственная налоговая академия</strong>
+          Финансово-экономический факультет. Специальность: бухгалтерский учет и аудит.
+        </div>
+
+        <div class="case-card">
+          <strong>НИУ ВШЭ</strong>
+          Операционная эффективность бизнеса и совершенствование бизнес-процессов.
+        </div>
+
+        <div class="case-card">
+          <strong>LABA</strong>
+          Курс «Финансовое моделирование».
+        </div>
+
+        <div class="case-card">
+          <strong>Финансовый директор: мастер CFO</strong>
+          Базовый уровень финансового директора.
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Русский — родной · Английский — B1 · Управленческий учет · Финансовый контроль · Автоматизация отчетности
+    </footer>
+
+  </main>
+</body>
+</html>
